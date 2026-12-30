@@ -91,7 +91,13 @@ nav.scrolled{background:rgba(249,244,240,.96);box-shadow:0 1px 0 var(--rule)}
 .hero-divider{display:flex;align-items:center;gap:var(--s4);width:100%;max-width:340px}
 .hero-divider-line{flex:1;height:1px;background:var(--rose)}
 .hero-divider-diamond{width:8px;height:8px;background:var(--rose-deep);transform:rotate(45deg);flex-shrink:0}
-.hero-date{font-family:var(--display);font-size:clamp(1.05rem,3vw,1.6rem);letter-spacing:.06em}
+.hero-date{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(14px,4vw,28px);width:100%;max-width:440px}
+.hd-num{display:block;font-family:var(--display);font-size:clamp(2rem,8vw,3rem);line-height:1.1;color:var(--espresso);white-space:nowrap}
+.hd-num i{font-style:normal;font-size:.55em;color:var(--rose);margin:0 .3em;vertical-align:.18em}
+.hd-month{display:block;font-family:var(--display);font-size:clamp(1.05rem,3.4vw,1.3rem);line-height:1.3;color:var(--text)}
+.hd-city{display:block;font-size:.9rem;color:var(--text-2);margin-top:2px}
+.hd-year{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--display);font-size:1.1rem;line-height:1;color:var(--text-2)}
+.hd-year::before,.hd-year::after{content:'';width:1px;height:26px;background:var(--rose)}
 .hero-location{font-size:.75rem;font-weight:500;color:var(--text-3);letter-spacing:.16em;text-transform:uppercase}
 .hero-countdown{display:flex;align-items:flex-start;gap:var(--s2);margin-top:var(--s2);
   padding:var(--s4) var(--s6);background:var(--pink-pale);border:1px solid var(--rule);
@@ -112,6 +118,7 @@ nav.scrolled{background:rgba(249,244,240,.96);box-shadow:0 1px 0 var(--rule)}
 .hero-scroll-cta{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;
   flex-direction:column;align-items:center;gap:var(--s2);z-index:50;opacity:1;transition:opacity .4s;pointer-events:none}
 .hero-scroll-cta.hidden{opacity:0}
+@media (max-height:760px),(min-width:600px) and (max-height:980px){.hero-scroll-cta{display:none}}
 .hero-scroll-text{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--text-3);font-weight:600}
 .hero-scroll-arrow{display:flex;flex-direction:column;align-items:center;gap:3px;animation:bounce 1.8s ease-in-out infinite}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
@@ -376,7 +383,7 @@ body.envelope-active #petals-canvas{z-index:1000}
     </svg>
   </div>
   <div class="env-stage">
-    <svg id="envelope-svg" viewBox="0 0 390 620" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <svg id="envelope-svg" viewBox="0 0 390 625" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
         <linearGradient id="g-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8C1018"/><stop offset="100%" stop-color="#780A12"/></linearGradient>
         <linearGradient id="g-flap" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94131C"/><stop offset="100%" stop-color="#A01A23"/></linearGradient>
@@ -414,14 +421,20 @@ body.envelope-active #petals-canvas{z-index:1000}
       </g>
 
       <g class="env-names" text-anchor="middle">
-        <text x="195" y="492" class="env-serif" font-size="21" fill="#130B07">26 February – 1 March 2027</text>
-        <text x="195" y="515" class="env-sans" font-size="14" fill="#6B5644">Varanasi and Lucknow</text>
+        <text x="130" y="488" class="env-serif" font-size="23" fill="#860001">26<tspan dx="5" dy="-3" font-size="13" fill="#D1951F">&amp;</tspan><tspan dx="5" dy="3">27</tspan></text>
+        <text x="130" y="506" class="env-serif" font-size="14" fill="#130B07">February</text>
+        <text x="130" y="522" class="env-sans" font-size="12" fill="#6B5644">Varanasi</text>
+        <path d="M195 471V486M195 507V522" stroke="#D1951F" stroke-width="1"/>
+        <text x="195" y="501" class="env-serif" font-size="13" fill="#48413C">2027</text>
+        <text x="260" y="488" class="env-serif" font-size="23" fill="#860001">1</text>
+        <text x="260" y="506" class="env-serif" font-size="14" fill="#130B07">March</text>
+        <text x="260" y="522" class="env-sans" font-size="12" fill="#6B5644">Lucknow</text>
       </g>
 
       <g class="env-hint" text-anchor="middle">
-        <path class="env-arrow" d="M187 555l8-8 8 8" fill="none" stroke="#860001" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="195" y="579" class="env-sans" font-size="15" font-weight="500" fill="#860001">Tap to open</text>
-        <text x="195" y="600" class="env-sans" font-size="13" fill="#6B5644">खोलने के लिए टैप करें</text>
+        <path class="env-arrow" d="M187 565l8-8 8 8" fill="none" stroke="#860001" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="195" y="589" class="env-sans" font-size="15" font-weight="500" fill="#860001">Tap to open</text>
+        <text x="195" y="610" class="env-sans" font-size="13" fill="#6B5644">खोलने के लिए टैप करें</text>
       </g>
     </svg>
   </div>
@@ -497,8 +510,11 @@ body.envelope-active #petals-canvas{z-index:1000}
       <div class="hero-divider-line"></div><div class="hero-divider-diamond"></div><div class="hero-divider-line"></div>
     </div>
     <div class="hero-names-en reveal reveal-delay-2" data-content="couple-name-english"></div>
-    <div class="hero-date reveal reveal-delay-3" data-content="date-display"></div>
-    <div class="hero-location reveal reveal-delay-3" data-content="venue-location-short"></div>
+    <div class="hero-date reveal reveal-delay-3">
+      <div><span class="hd-num">26<i>&amp;</i>27</span><span class="hd-month">February</span><span class="hd-city">Varanasi</span></div>
+      <div class="hd-year">2027</div>
+      <div><span class="hd-num">1</span><span class="hd-month">March</span><span class="hd-city">Lucknow</span></div>
+    </div>
 
     <div class="hero-countdown reveal reveal-delay-4" id="countdown">
       <div class="countdown-unit"><span class="countdown-number" id="cd-days">--</span><span class="countdown-label">Days</span></div>
@@ -678,7 +694,7 @@ var WEDDING = {
     nameHindi:'अरुज & शाम्भवी', nameEnglish:'Aruj Sharma & Shambhawi Tripathi',
     groomHindi:'अरुज', brideHindi:'शाम्भवी'
   },
-  date:{ display:'26 – 27 February & 1 March 2027', iso:'2027-02-26T18:30:00+05:30' },
+  date:{ display:'26, 27 February and 1 March 2027', iso:'2027-02-26T18:30:00+05:30' },
   locationShort:'Varanasi · Lucknow',
   rsvp:{
     intro:"Your presence would truly make our days special. Please let us know if you'll be joining us.",
